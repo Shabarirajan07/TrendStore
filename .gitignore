@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+*.pem
+.terraform/
+*.tfstate
+*.tfstate.*
+node_modules/
