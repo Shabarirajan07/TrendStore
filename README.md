@@ -1,6 +1,6 @@
 # TrendStore – AWS DevOps CI/CD Project
 
-## 1. Project Overview
+## Project Overview
 
 TrendStore is a DevOps project that demonstrates how to containerize and deploy a prebuilt web application using AWS, Docker, Jenkins, Terraform and Kubernetes.
 
@@ -8,7 +8,7 @@ The project implements an automated CI/CD pipeline that builds a Docker image, p
 
 Amazon CloudWatch provides centralized monitoring, metrics, logging and alarms.
 
-## 2. Technology Stack
+## Technology Stack
 
 | Component | Technology |
 |---|---|
@@ -25,7 +25,7 @@ Amazon CloudWatch provides centralized monitoring, metrics, logging and alarms.
 | Notifications | Amazon SNS |
 | Web Server | Nginx |
 
-## 3. Architecture Overview
+## Architecture Overview
 
 The project follows this deployment flow:
 
@@ -78,7 +78,7 @@ CloudWatch Dashboard and Alarms
 Amazon SNS Email Notifications
 ```
 
-## 4. AWS Infrastructure
+## AWS Infrastructure
 
 Terraform provisions and manages the AWS infrastructure.
 
@@ -96,7 +96,7 @@ The infrastructure includes:
 
 **EKS Cluster:** `trendstore-eks`
 
-## 5. Docker Containerization
+## Docker Containerization
 
 The application uses a Dockerfile based on Nginx Alpine.
 
@@ -108,7 +108,7 @@ Docker image:
 
 Docker is used to package the application into a deployable container image.
 
-## 6. Jenkins CI/CD Pipeline
+## Jenkins CI/CD Pipeline
 
 Jenkins automates the application deployment process.
 
@@ -128,7 +128,7 @@ The Jenkins pipeline is defined in the root `Jenkinsfile`.
 
 **Jenkins Job:** `TrendStore-CI-CD`
 
-## 7. Kubernetes Deployment
+## Kubernetes Deployment
 
 The application is deployed on Amazon EKS using Kubernetes manifests.
 
@@ -142,7 +142,7 @@ Deployment configuration:
 
 Kubernetes manages the application replicas and provides external access through an AWS load balancer.
 
-## 8. AWS CloudWatch Monitoring
+## AWS CloudWatch Monitoring
 
 Amazon CloudWatch is used for infrastructure and application monitoring.
 
@@ -168,7 +168,7 @@ Four CloudWatch alarms monitor CPU and memory utilization across the two worker 
 
 Amazon SNS sends email notifications when configured alarms enter the ALARM state.
 
-## 9. Application Files
+## Application Files
 
 The repository contains a prebuilt frontend application inside the `dist/` directory.
 
@@ -183,7 +183,7 @@ The repository does not contain `package.json`, `node_modules` or application de
 
 No frontend build process is required for deployment.
 
-## 10. Project Directory Structure
+## Project Directory Structure
 
 ```text
 TrendStore/
@@ -204,7 +204,7 @@ TrendStore/
     └── file-management.md
 ```
 
-## 11. Security Practices
+## Security Practices
 
 - AWS resources use IAM roles where configured.
 - Jenkins SSH access is restricted to the administrator IP.
@@ -214,7 +214,7 @@ TrendStore/
 - Kubernetes access is managed through IAM and EKS access policies.
 - Security groups control network access.
 
-## 12. Deployment Verification
+## Deployment Verification
 
 The following project components have been implemented and verified:
 
@@ -232,13 +232,13 @@ The following project components have been implemented and verified:
 - SNS email subscription confirmed.
 - Application logs visible in CloudWatch Logs.
 
-## 13. Related Documentation
+## Related Documentation
 
 - [System Design](docs/architecture/system-design.md)
 - [File Management](docs/file-management.md)
 - [Monitoring Documentation](monitoring/README.md)
 
-## 14. Repository
+## Repository
 
 GitHub: https://github.com/Shabarirajan07/TrendStore
 
