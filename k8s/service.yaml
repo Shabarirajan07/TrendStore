@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: trendstore-service
+  labels:
+    app: trendstore
+spec:
+  type: LoadBalancer
+  selector:
+    app: trendstore
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+      protocol: TCP
