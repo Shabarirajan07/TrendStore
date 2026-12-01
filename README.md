@@ -1,91 +1,248 @@
-DevOps Practice Project – Dist Directory
+# TrendStore – AWS DevOps CI/CD Project
 
-This repository contains the production-ready build files (dist folder) for DevOps practice and deployment exercises.
+## 1. Project Overview
 
-It is intentionally structured to help learners focus on CI/CD pipelines, hosting, containerization, and infrastructure setup rather than application development.
+TrendStore is a DevOps project that demonstrates how to containerize and deploy a prebuilt web application using AWS, Docker, Jenkins, Terraform and Kubernetes.
 
-📁 What This Repository Contains
+The project implements an automated CI/CD pipeline that builds a Docker image, pushes it to Docker Hub and deploys the application to Amazon Elastic Kubernetes Service (EKS).
 
-dist/ – Compiled and production-ready static files
+Amazon CloudWatch provides centralized monitoring, metrics, logging and alarms.
 
-HTML
+## 2. Technology Stack
 
-CSS
+| Component | Technology |
+|---|---|
+| Cloud Platform | Amazon Web Services (AWS) |
+| Infrastructure as Code | Terraform |
+| Containerization | Docker |
+| Container Registry | Docker Hub |
+| CI/CD | Jenkins |
+| Container Orchestration | Amazon EKS |
+| Deployment | Kubernetes |
+| Source Control | GitHub |
+| Monitoring | Amazon CloudWatch |
+| Log Collection | Fluent Bit |
+| Notifications | Amazon SNS |
+| Web Server | Nginx |
 
-JavaScript
+## 3. Architecture Overview
 
-Assets (images, fonts, etc.)
+The project follows this deployment flow:
 
-These files are ready to deploy to:
+```text
+GitHub Repository
+       |
+       v
+     Jenkins
+       |
+       v
+  Docker Build
+       |
+       v
+   Docker Hub
+       |
+       v
+   Amazon EKS
+       |
+       v
+Kubernetes Deployment
+       |
+       v
+ TrendStore Pods
+       |
+       v
+ AWS LoadBalancer
+       |
+       v
+     Users
+```
 
-Web servers (Nginx / Apache)
+Monitoring flow:
 
-Cloud platforms (AWS S3, Azure Blob, GCP Storage)
+```text
+Amazon EKS
+     |
+     v
+CloudWatch Agent
+     |
+     v
+CloudWatch Container Insights
+     |
+     v
+CloudWatch Metrics and Logs
+     |
+     v
+CloudWatch Dashboard and Alarms
+     |
+     v
+Amazon SNS Email Notifications
+```
 
-Containerized environments (Docker + Nginx)
+## 4. AWS Infrastructure
 
-Kubernetes clusters
+Terraform provisions and manages the AWS infrastructure.
 
-CI/CD pipeline demonstrations
+The infrastructure includes:
 
-🎯 Purpose of This Repository
+- Amazon VPC and subnets.
+- Internet Gateway and route tables.
+- Jenkins EC2 instance.
+- Amazon EKS cluster.
+- EKS managed node group with two worker nodes.
+- IAM roles and policies.
+- Security groups and networking rules.
 
-This repository is designed for:
+**AWS Region:** `ap-south-1` (Mumbai)
 
-DevOps beginners
+**EKS Cluster:** `trendstore-eks`
 
-CI/CD practice
+## 5. Docker Containerization
 
-Deployment pipeline testing
+The application uses a Dockerfile based on Nginx Alpine.
 
-Docker & Kubernetes deployment exercises
+The prebuilt frontend files from the `dist/` directory are copied into the Nginx web root.
 
-Web server configuration practice
+Docker image:
 
-Reverse proxy and load balancer setup
+`shabarirajan/trendstore:latest`
 
-The goal is to simulate real-world deployment scenarios using already built application files.
+Docker is used to package the application into a deployable container image.
 
-❓ Why is there NO package.json?
+## 6. Jenkins CI/CD Pipeline
 
-You may notice that this repository does not include:
+Jenkins automates the application deployment process.
 
-package.json
+Pipeline stages:
 
-node_modules
+1. Checkout source code from GitHub.
+2. Build the Docker image.
+3. Tag the Docker image.
+4. Authenticate with Docker Hub using Jenkins Credentials.
+5. Push the image to Docker Hub.
+6. Configure access to Amazon EKS.
+7. Apply Kubernetes manifests.
+8. Update the deployment image.
+9. Verify the Kubernetes rollout.
 
-Source code (src/)
+The Jenkins pipeline is defined in the root `Jenkinsfile`.
 
-Build tools configuration
+**Jenkins Job:** `TrendStore-CI-CD`
 
-✅ Reason:
+## 7. Kubernetes Deployment
 
-This repository only contains the final production build output (dist), not the development source code.
+The application is deployed on Amazon EKS using Kubernetes manifests.
 
-In a typical project:
+Deployment configuration:
 
-Developers write source code.
+- Deployment name: `trendstore`
+- Desired replicas: 2
+- Container port: 80
+- Service name: `trendstore-service`
+- Service type: `LoadBalancer`
 
-The project is built using tools like:
+Kubernetes manages the application replicas and provides external access through an AWS load balancer.
 
-Node.js
+## 8. AWS CloudWatch Monitoring
 
-Webpack
+Amazon CloudWatch is used for infrastructure and application monitoring.
 
-Vite
+The Amazon CloudWatch Observability EKS add-on provides:
 
-React (or other frameworks)
+- CloudWatch Agent for metrics collection.
+- Fluent Bit for container log collection.
+- CloudWatch Container Insights.
 
-A dist/ folder is generated.
+Monitoring includes:
 
-Only the production build is deployed to servers.
+- Worker-node CPU utilization.
+- Worker-node memory utilization.
+- Pod CPU and memory utilization.
+- Cluster node count.
+- Running pod count.
+- Container restart count.
+- Application and infrastructure logs.
 
-This repository represents step 4 only.
+**Dashboard:** `TrendStore-Monitoring-Dashboard`
 
-Since this is already the compiled output:
+Four CloudWatch alarms monitor CPU and memory utilization across the two worker nodes.
 
-No dependencies are required
+Amazon SNS sends email notifications when configured alarms enter the ALARM state.
 
-No build process is required
+## 9. Application Files
 
-No package.json is needed
+The repository contains a prebuilt frontend application inside the `dist/` directory.
+
+It includes production-ready:
+
+- HTML files.
+- CSS files.
+- JavaScript files.
+- Images, fonts and other assets.
+
+The repository does not contain `package.json`, `node_modules` or application development source code because it contains the compiled production build rather than the original frontend source project.
+
+No frontend build process is required for deployment.
+
+## 10. Project Directory Structure
+
+```text
+TrendStore/
+├── Dockerfile
+├── .dockerignore
+├── .gitignore
+├── Jenkinsfile
+├── dist/
+├── terraform/
+├── k8s/
+│   ├── deployment.yaml
+│   └── service.yaml
+├── jenkins/
+├── monitoring/
+└── docs/
+    ├── architecture/
+    ├── screenshots/
+    └── file-management.md
+```
+
+## 11. Security Practices
+
+- AWS resources use IAM roles where configured.
+- Jenkins SSH access is restricted to the administrator IP.
+- Jenkins credentials are stored in Jenkins Credentials Manager.
+- Private SSH keys are not committed to GitHub.
+- Terraform state and plan files are excluded from Git.
+- Kubernetes access is managed through IAM and EKS access policies.
+- Security groups control network access.
+
+## 12. Deployment Verification
+
+The following project components have been implemented and verified:
+
+- Terraform-managed AWS infrastructure.
+- Active Amazon EKS cluster.
+- Two running EKS worker nodes.
+- Docker image pushed to Docker Hub.
+- Successful Jenkins CI/CD pipeline execution.
+- Two running TrendStore application pods.
+- Kubernetes LoadBalancer service created.
+- Application accessible through the load balancer.
+- CloudWatch Observability add-on active.
+- CloudWatch dashboard created.
+- Four CPU and memory alarms configured.
+- SNS email subscription confirmed.
+- Application logs visible in CloudWatch Logs.
+
+## 13. Related Documentation
+
+- [System Design](docs/architecture/system-design.md)
+- [File Management](docs/file-management.md)
+- [Monitoring Documentation](monitoring/README.md)
+
+## 14. Repository
+
+GitHub: https://github.com/Shabarirajan07/TrendStore
+
+Docker Hub: https://hub.docker.com/r/shabarirajan/trendstore
+
+---
+

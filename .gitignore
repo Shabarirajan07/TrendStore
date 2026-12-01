@@ -6,3 +6,5 @@
 *.tfstate
 *.tfstate.*
 node_modules/
+*.tfplan
+*.tfvars

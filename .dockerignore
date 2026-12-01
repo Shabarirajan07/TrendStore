@@ -2,3 +2,12 @@
 .gitignore
 node_modules
 npm-debug.log
+.terraform/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.pem
+.env
+.env.*
