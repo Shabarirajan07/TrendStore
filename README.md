@@ -232,17 +232,18 @@ The following project components have been implemented and verified:
 - SNS email subscription confirmed.
 - Application logs visible in CloudWatch Logs.
 
-## Related Documentation
+## Application URLs
+
+- **Docker Hub:** https://hub.docker.com/r/shabarirajan/trendstore
+- **Kubernetes Application:** http://a93b51bd8f50a4da19cad690290ba39f-1611172807.ap-south-1.elb.amazonaws.com
+- **AWS Load Balancer:** http://a93b51bd8f50a4da19cad690290ba39f-1611172807.ap-south-1.elb.amazonaws.com
+- **GitHub:** https://github.com/Shabarirajan07/TrendStore
+
+## Documentation
 
 - [System Design](docs/architecture/system-design.md)
 - [File Management](docs/file-management.md)
 - [Monitoring Documentation](monitoring/README.md)
-
-## Repository
-
-GitHub: https://github.com/Shabarirajan07/TrendStore
-
-Docker Hub: https://hub.docker.com/r/shabarirajan/trendstore
 
 ---
 
